@@ -6,6 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Too Dear Rocks (toodear.rocks) is Predrag's personal website. Right now it mostly showcases old work (music releases, earlier web design), and it is expected to grow over the coming decade(s). Favor changes that keep it simple and long-lived over trendy tooling.
 
+## Repository and deployment
+
+- **Repo:** [github.com/pedjamusic/toodear.rocks](https://github.com/pedjamusic/toodear.rocks), **public**. It was renamed from `toodear.dev`, so treat any `toodear.dev` URL as stale. Never commit secrets or material from other projects.
+- **Deploy:** Coolify builds `main` with Railpack, Site Type **Static**: `pnpm run build`, then nginx serves `dist/`. There is intentionally no `start` script; Railpack would treat it as the production start command.
+
 ## Commands
 
 Requires Node ≥ 22.23.4 (`.nvmrc` pins 24, so run `nvm use`) and pnpm 12.
