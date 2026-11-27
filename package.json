@@ -9,7 +9,6 @@
   "scripts": {
     "upd": "pnpm up --interactive --latest",
     "dev": "astro dev",
-    "start": "astro dev",
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview",
