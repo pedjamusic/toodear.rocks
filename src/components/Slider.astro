@@ -1,9 +1,17 @@
 ---
-import albumCover from "../images/1982-Cover.jpg";
-import singleCover from "../images/TMSE-Cover.jpg";
-import phoenixCover from "../images/Phoenix-Cover.jpg";
-
+import { getCollection, render } from "astro:content";
 import Slide from "./Slide.astro";
+
+const releases = (await getCollection("discography")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const slides = await Promise.all(
+  releases.map(async (release) => ({
+    data: release.data,
+    Content: (await render(release)).Content,
+  })),
+);
 ---
 
 <section
@@ -13,76 +21,16 @@ import Slide from "./Slide.astro";
 >
   <div class="splide__track center">
     <ul class="splide__list">
-      <Slide
-        imgsrc={albumCover}
-        imgalt="1982 album cover."
-        imgcaption="Album Cover of 1982"
-        title="On Album and The Dream."
-      >
-        <p>
-          It has been so long since this has been cooking. What started as an
-          experiment, a long time ago, finally got its form and focus.
-        </p>
-        <p>
-          <a
-            href="https://open.spotify.com/album/3C3O6l3PMIfiMaR75keH9l?si=f_Q5p0GnSgWZnyYfImvz2g"
-          >
-            Spotify
-          </a>,
-          <a href="https://music.apple.com/us/album/1982/1437045390">
-            Apple Music
-          </a>
-          , <a href="https://soundcloud.com/pedjamusic">et cetera</a>.
-        </p>
-      </Slide>
-      <Slide
-        imgsrc={singleCover}
-        imgalt="The Morning Sun Effect single cover."
-        imgcaption='Single Cover of "The Morning Sun Effect"'
-        title="Many Years Later."
-      >
-        <p>
-          On sunny, but chilly mornings, M-Audio Oxygen-25 was used to the
-          fullest of my limited musicality.
-        </p>
-        <p>
-          <a
-            href="https://open.spotify.com/track/0OZXD5j20a03GfKSUBl518?si=5935f9e062cd4b6d"
-          >
-            Spotify
-          </a>
-          ,{" "}
-          <a
-            href="https://music.apple.com/us/album/the-morning-sun-effect/1513451975?i=1513452126"
-          >
-            Apple Music
-          </a>
-          , <a href="https://soundcloud.com/pedjamusic">et cetera</a>.
-        </p>
-      </Slide>
-      <Slide
-        imgsrc={phoenixCover}
-        imgalt="Cover for single Phoenix"
-        imgcaption='Single Cover of "Phoenix"'
-        title="Fruitful Collaboration."
-      >
-        <p>
-          During seagoing times, a friendship was struck and collab was done.
-          This is a <abbr title="Free To Use Music">FTUM</abbr> song.
-        </p>
-        <p>
-          <a href="https://music.youtube.com/watch?v=lgGbJfZfu8Q&feature=share">
-            Youtube Music
-          </a>
-          ,{" "}
-          <a
-            href="https://soundcloud.com/pedjamusic/predrag-drljaca-phoenix-loop"
-          >
-            Soundcloud
-          </a>
-          , et cetera.
-        </p>
-      </Slide>
+      {slides.map(({ data, Content }) => (
+        <Slide
+          imgsrc={data.cover}
+          imgalt={data.coverAlt}
+          imgcaption={data.coverCaption}
+          title={data.title}
+        >
+          <Content />
+        </Slide>
+      ))}
     </ul>
   </div>
 </section>
