@@ -2,12 +2,16 @@
   "name": "toodear",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "preinstall": "npx only-allow pnpm",
     "upd": "pnpm up --interactive --latest",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "check": "astro check",
     "preview": "astro preview",
     "astro": "astro",
     "db:run": "brew services run mongodb-community",
@@ -15,19 +19,22 @@
     "services": "brew services list"
   },
   "dependencies": {
-    "@astrojs/db": "^0.18.2",
-    "@astrojs/mdx": "^4.0.8",
-    "@astrojs/react": "^4.2.0",
-    "@fontsource/fira-sans": "^5.1.1",
-    "@fontsource/rubik": "^5.1.1",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.9",
+    "@fontsource/fira-sans": "^5.3.0",
+    "@fontsource/rubik": "^5.3.0",
     "@splidejs/splide": "^4.1.4",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "astro": "^5.3.1",
+    "astro": "^7.4.13",
     "destyle.css": "^4.0.1",
-    "mongodb": "^7.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "sharp": "^0.34.5"
+    "mongodb": "^7.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.0"
   }
 }

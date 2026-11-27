@@ -1,8 +1,10 @@
 .pnpm-store/**
 
 node_modules/
+.astro/
 .cache/
-public/
+/public/*
+!/public/favicon/
 .vscode
 .DS_Store
 .env

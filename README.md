@@ -9,8 +9,13 @@
   <h3>A personal playground of Peđa</h3>
 </header>
 
-# Astro Starter Kit: Basics
+## Run the site locally
+
+Use Node.js 22.23.4 or later and pnpm 12.23.0 (`nvm use` picks Node from `.nvmrc`).
 
 ```sh
-npm create astro@latest -- --template basics
+pnpm install --frozen-lockfile
+pnpm dev
 ```
+
+Run `pnpm check` to check the source and `pnpm build` to generate the static site in `dist/`.
